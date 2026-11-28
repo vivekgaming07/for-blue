@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>letters for blue 💌</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: Georgia, 'Times New Roman', serif;
+      color: #1a1a1a;
+      background: #111;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+
+    .collage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .collage-track {
+      animation: drift 90s linear infinite;
+    }
+
+    .collage-set {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding: 0 10px 10px;
+    }
+
+    @media (min-width: 700px) {
+      .collage-set { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .collage img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    @keyframes drift {
+      from { transform: translateY(0); }
+      to { transform: translateY(-50%); }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: min(680px, 100%);
+      margin: 0 auto;
+      padding: clamp(1.25rem, 4vw, 2.5rem) 1rem 3rem;
+    }
+
+    .intro {
+      background: #ADD8E6;
+      color: #1a1a1a;
+      text-align: center;
+      border-radius: 12px;
+      padding: 1.6rem 1.2rem 1.35rem;
+      margin-bottom: 1rem;
+    }
+
+    .kicker {
+      font-style: italic;
+      font-size: clamp(2rem, 7vw, 2.75rem);
+      line-height: 1.15;
+      margin-bottom: 0.55rem;
+    }
+
+    .lede {
+      font-size: 1rem;
+      line-height: 1.45;
+    }
+
+    .lede::before {
+      content: '';
+      display: block;
+      width: 2.5rem;
+      height: 1px;
+      margin: 0 auto 0.55rem;
+      background: #1a1a1a;
+    }
+
+    .featured,
+    .env {
+      width: 100%;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      font-family: inherit;
+      color: #1a1a1a;
+      background: transparent;
+      perspective: 900px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .featured { margin-bottom: 0.65rem; }
+
+    .flip {
+      display: grid;
+      min-height: 5.4rem;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.55s ease;
+    }
+
+    .featured:hover .flip,
+    .featured:focus-visible .flip,
+    .env:hover .flip,
+    .env:focus-visible .flip {
+      transform: rotateX(180deg);
+    }
+
+    .face {
+      grid-area: 1 / 1;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: #fff;
+      border-radius: 12px;
+      border-left: 5px solid #2c7a99;
+    }
+
+    .face.front {
+      text-align: left;
+      padding: 0.95rem 1.05rem;
+    }
+
+    .face.back {
+      transform: rotateX(180deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      background: #2c7a99;
+      color: #fff;
+      border-left: none;
+      font-style: italic;
+      font-size: clamp(1.2rem, 4vw, 1.45rem);
+    }
+
+    .when {
+      display: block;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #2c7a99;
+      margin-bottom: 0.3rem;
+    }
+
+    .featured .name {
+      display: block;
+      font-size: clamp(1.35rem, 4.5vw, 1.7rem);
+      line-height: 1.3;
+    }
+
+    .shelf {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .env .name {
+      display: block;
+      font-size: 1.05rem;
+      line-height: 1.35;
+    }
+
+    .reader { display: none; }
+    .reader.show { display: block; }
+    .shelf-view.hidden { display: none; }
+
+    .back {
+      border: none;
+      background: #fff;
+      color: #1a1a1a;
+      font-family: inherit;
+      border-radius: 999px;
+      padding: 0.55rem 1rem;
+      min-height: 44px;
+      cursor: pointer;
+      margin-bottom: 0.8rem;
+    }
+
+    .paper {
+      background: #fff;
+      color: #1a1a1a;
+      border-radius: 12px;
+      border-top: 5px solid #2c7a99;
+      padding: clamp(1.25rem, 4vw, 2.1rem) clamp(1.1rem, 4vw, 1.8rem) 1.4rem;
+    }
+
+    .paper .when {
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #2c7a99;
+      margin-bottom: 0.35rem;
+    }
+
+    .paper h2 {
+      font-weight: 400;
+      font-size: clamp(1.45rem, 5vw, 1.85rem);
+      line-height: 1.3;
+      margin-bottom: 1.1rem;
+    }
+
+    .ink {
+      font-size: clamp(1.05rem, 3.4vw, 1.16rem);
+      line-height: 1.75;
+      white-space: pre-wrap;
+      min-height: 4.5rem;
+    }
+
+    .caret {
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      background: #2c7a99;
+      margin-left: 1px;
+      vertical-align: text-bottom;
+      animation: blink 1s steps(1) infinite;
+    }
+
+    .caret.done { display: none; }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.15rem;
+    }
+
+    .actions button {
+      border: none;
+      border-radius: 999px;
+      min-height: 46px;
+      padding: 0.7rem 1.15rem;
+      font-family: inherit;
+      font-size: 0.98rem;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #again {
+      display: none;
+      background: #2c7a99;
+      color: #fff;
+    }
+
+    #again.show { display: inline-block; }
+
+    #skip {
+      background: #fff;
+      color: #1a1a1a;
+      border: 1px solid #d0d0d0;
+    }
+
+    #skip.hidden { display: none; }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .floating-heart {
+      position: absolute;
+      font-size: clamp(1.1rem, 4vw, 1.45rem);
+      animation: floatUp 3.4s ease forwards;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-100vh); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .caret,
+      .collage-track { animation: none; }
+      .flip { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="collage" id="collage" aria-hidden="true"></div>
+  <div class="hearts" id="hearts"></div>
+
+  <div class="wrap">
+    <section class="shelf-view" id="shelf-view">
+      <div class="intro">
+        <p class="kicker">BLUE 🩵</p>
+        <p>Letters from V's Heart To Blue's</p>
+      </div>
+      <div id="featured"></div>
+      <div class="shelf" id="shelf"></div>
+    </section>
+
+    <section class="reader" id="reader">
+      <button class="back" id="back" type="button">all letters</button>
+      <article class="paper">
+        <p class="when" id="when"></p>
+        <h2 id="title"></h2>
+        <div class="ink" id="ink"></div><span class="caret" id="caret"></span>
+        <div class="actions">
+          <button id="again" type="button">read it again</button>
+          <button id="skip" type="button">skip to the end</button>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <audio id="bg-music" loop preload="auto" playsinline>
+    <source src="assets/song.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const photos = [
+      'assets/background.png',
+      'assets/photo2.jpg',
+      'assets/photo3.jpg',
+      'assets/1000570686.jpg',
+      'assets/1000577440.jpg',
+      'assets/1000577384.jpg',
+      'assets/1000578527.jpg',
+      'assets/1000578529.jpg'
+    ];
+
+    const letters = [
+      {
+        id: 'string',
+        date: '28 November 2026',
+        title: 'The Letters from My Heart To Yours',
+        newest: true,
+        body: `Hello Blue,
+
+Hope you like this web-page i'll keep adding all my letters here from now.. so you can read them all at once too haha or you can pick the one you like.
+
+I want this life with you.. forever.
+
+Here's to the rest of our lives and many many more letters to come. Straight from my heart to yours.
+
+All My Love,
+V!`      },
+      {
+        id: 'god',
+        date: '12 November 2026',
+        title: 'I hope i love you the way God intended',
+        body: `Hey Blue,
+
+It's been some time since I last wrote to you.
+Hope you're well and happy.
+
+When I was thinking about you today (like everyday), this quote by Doestoevsky came to mind.
+
+"To love someone means to see them as God intended them."
+
+And all I could think at that moment was, Man, I hope I love her the way God intended me to, I hope I see her the way God sees her. and I promise that I'll continue to do so... forever.
+
+Oh what a divine being God has custom made for me and I for you.
+
+Here's to the rest of our lives all in the will and the timing of GOD.
+
+Yours Forever,
+Vivu!`
+      },
+      {
+        id: 'fate',
+        date: '4 October 2026',
+        title: 'Blue — String Of Fate',
+        body: `Hello Blue,
+
+My Bubu, you're back from your vacation, hope you're doing well.
+
+The Red String Of Fate is an old East Asian folklore... An invisible red thread connects people who are destined to cross paths, especially those who are destined to become important to each other.
+I like to believe the thread that connects us is BLUE because not only are we destined to become important but we're destined to become ONE.
+
+No matter the distance the thread continues to grow stronger... I know I joke about the time when during one of our first encounters you told me that "You're not allowed to fall in love with me, everyone falls in love with me." well guess what ??!! I did fall in LOVE with you.
+IDC how it happened, idc if you lured this NERD.. I'm just glad it happened. I'm thankful and grateful to GOD for making it happen.. and I think we've come together in GOD's time.
+I'm trying not to rush anything because I trust GODs timing and the LOVE that I have for you.
+We came together in GOD's timing, we'll also meet each other in GOD's timing..
+I can't wait for the 21st to come, I know I'll be very awkward when we meet, but I'm not anxious at all.. I just can't wait.
+
+Apart from that if I think of long term,
+I know for a fact that we're the END GAME.
+or like Jaun Elia Said.. "Tum meri aakhri mohobbat ho....", well, until our lil daughter arrives haha.
+
+I LOVE you so so so much. I showed your pic to Mum again today and said "I'm Gonna Marry This Girl".
+
+Love,`
+      },
+      {
+        id: 'kundali',
+        date: '31 July 2026',
+        title: 'In Kundali We Trust',
+        body: `Hello Blue,
+
+This is my 5th letter to you bebu haha.
+
+In the 5th book — Order of the Phoenix of the Harry Potter, Luna tells Harry — "Things we lose have a way of coming back to us in the end, if not always in the way we expect."
+
+and on 15th Jul, I thought I had lost you for good, until you called on 25th.
+10 days without you had me in such depths of a valley filled with melancholy, 10 days of wondering what went wrong, 10 days of suffering, 10 days of sooo many different feelings.... 10 days of changing insta bios hahahaha.
+10 days of feeling like...
+
+and then you called.. and everything was like this दुखद never happened.
+I had lost you and you came back to me in a way I didn't expect (kundali haha).
+
+I have lost you once. I don't plan on losing you ever again.
+I'll hold on tight even when the whole world tells me to let go.
+They say, "You only know you love her when you let her go." Well guess what?!... I did let you go, and that's exactly when I realized how deeply I loved you.
+Once was enough. I never want to learn that lesson again.
+
+You left and came back which reminded me of these lines...
+
+I look forward to never losing you again, because I already did once.. and somehow, you found your way back to me.
+So now, you're not allowed to leave. Not for a day, not for ten days, not for a lifetime.
+Stay with me for all of eternity. (Or like William says to Ana in Notting Hill when she comes to stay.. "STAY FOREVER").
+Forever. Just like the love I'll always hold for you.
+
+Love,`
+      },
+      {
+        id: 'twins',
+        date: '15 July 2026',
+        title: 'Twin Flames',
+        body: `Hello Blue,
+
+In your last email, you said, "I am you and you are me." Well, I was thinking about this today, and it reminded me of the concept of Twin-Flames...
+
+I remember reading something similar in Plato's works. The idea that humans were once these powerful, conjoined beings, until Zeus split them in half, leaving each half destined to wander around searching for the other.
+And idk, this feels a little like that hahaha.
+
+Abhi idk what happens after they find their missing half... lol. Maybe they live happily ever after. Maybe they fight over stupid things. Maybe one sends the other reels all day and the other one ignores him. Who knows? hahah.
+But whatever happens after, I'm just glad to have found someone so similar to me.
+It's strange because, on paper, perhaps we're very different. We've lived different lives, had different experiences, loved differently, hurt differently... and yet, sometimes when you talk, I feel a sense of familiarity... bas kaafi Jyada Sundar haha.
+
+Maybe that's why talking to you feels the way it does. Like I'm still getting to know you, but at the same time, some part of me already knows you... yet there are things that those deep eyes of yours are trying to convey yet hide at the same time.
+Maybe that's what Twin-Flames are supposed to feel like. Idk.
+Or maybe I'm just doing exactly what I warned you about and turning your six-word sentence into an entire philosophy hahaha.
+
+Either way, I'm glad I found my similar self lol.
+
+Thinking of you.
+Love,
+V`
+      },
+      {
+        id: 'gap',
+        date: '13 July 2026, 3:00 AM',
+        title: 'Hope you liked my last email',
+        body: `Hello Blue,
+Hope you liked my last email.
+
+There's something I want to clarify about what I meant when I spoke about "the gap." When I was explaining it, I was talking about how I once never thought we could happen. Not that I still believe there's a gap between us. That gap, at least in my heart, closed a long time ago. And yet, I still look at you sometimes and wonder how I get to talk to the most perfect woman I've ever known.
+
+Your brilliance, your knowledge, the sheer determination with which you chase your ambitions, they only add to a beauty I already find almost divine.
+
+Today, we spoke for 3.5 hours. It felt like 3.5 minutes.
+
+I know I'm not the most experienced person when it comes to romance or relationships. I know I may not always have the right words, or know exactly what to do. But there is one thing I believe: if you allow me to, I could become a better man.
+For myself, yes. But also for you. Not because you need to change me, but because loving you makes me want to become more.
+
+You're beautiful when you smile. You're beautiful when you cry. When you're happy, irritated, annoyed, or lost somewhere inside your own thoughts.
+
+I loved watching you play the uke. I love these little pieces of you that I keep discovering.
+And I know you have your skeletons too. The parts you hide. The chapters you hesitate to read out loud. The pieces of yourself you perhaps believe might make someone look at you differently.
+
+But Blue, if I am ever to love you completely, I need to know the complete you.
+Not just the beautiful parts you find easy to show me.
+You know something like... "Tell me every terrible thing you ever did and let me love you anyway."
+
+You keep saying you're "too much."
+I beg to differ, my love. If anything, there's too little of you in this world.
+There should be more of you. More of your kindness. More of your brilliance. More of that ridiculous beauty. More of your smile. More of the way your mind works. More of the way you make 3.5 hours disappear in the wind.
+
+So, I don't ask anything of you.
+I only ask that, someday, you open yourself to me, only if you find me worthy of it.
+Because if you ever trust me enough to place your love in my hands, I promise I will hold it in the deepest parts of my heart & soul.
+Not carelessly or temporarily but with everything I have.
+
+All my love.
+
+Yours,
+V`
+      },
+      {
+        id: 'first',
+        date: '13 July 2026, 12:41 AM',
+        title: 'first of many',
+        body: `Hello Blue,
+
+This is the first of many. I hope you like 'em.
+
+Before all of this happened, I wasn't really doing so good. I have very few to no friends, and especially no friends I can actually talk to properly, people I can be my pathetic, lonely self in front of. So, there was no one to ask me if I was doing well. And leaving home at 19 and being able to stay with my grandparents wasn't easy either. And then with my father passing and not being able to share that with anyone was consuming (I think it still consumes me somedays). So I turned to food as a coping mechanism... and grew fatter, haha. But then, even that started to get old really fast.
+
+Although I still think food is my coping mechanism, it just isn't enough anymore. Maybe it never was. Because, without even realising it, I was trying to fill the absence of human touch with food. I was trying to feed a part of me that was never hungry for food in the first place.
+
+Right before Us happened, I was in a bad place. And then, Us happened.
+God knows how. God knows when exactly. But it happened. You happened.
+You were the blessing that I'm not sure I deserved, and the one I so desperately needed.
+And yet again, God was kind to me.
+
+You are one of the brightest, most brilliant and radiant people I know. And you came into my life like sunshine after a week of intense rainfall, or like rain falling upon dry, barren land that had almost forgotten what it felt like to be alive.
+You are a blessing from the divine, and I plan on treating you that way.
+
+Now, getting out of bed doesn't feel as heavy anymore. Life doesn't feel as heavy anymore.
+You make me want to be a better man. For you. For our future together.
+Tumhare pehle main woh chiraag tha jiski lau chura li gayi thi. Phir tum aayi, ek nayi behtar lau lekar.
+You gave me the purpose that I so desperately needed.
+
+To think that I used to console you during your bad times, only for you to eventually save me from my own self-sabotaging self... is unbelievable to me.
+You know, Camus once said, "The literal meaning of life is whatever you're doing that prevents you from killing yourself."
+But I learned that MEANING for me now.
+
+I like to believe that God works in mysterious ways, and you are His mysterious, divine way of blessing me.
+I promise to be the man you want and hope for. Or, at the very least, the best version of the man I can possibly be.
+And I will be, so long as you are by my side.
+
+Through thick & thin (me & you haha), I promise to be, I promise to stay, I promise to fight, for US.
+Here's to the beginning of the rest of our lives.
+
+All My Love.
+
+Yours,
+V`
+      }
+    ];
+
+    const shelfView = document.getElementById('shelf-view');
+    const featured = document.getElementById('featured');
+    const shelf = document.getElementById('shelf');
+    const reader = document.getElementById('reader');
+    const whenEl = document.getElementById('when');
+    const titleEl = document.getElementById('title');
+    const ink = document.getElementById('ink');
+    const caret = document.getElementById('caret');
+    const againBtn = document.getElementById('again');
+    const skipBtn = document.getElementById('skip');
+    const hearts = document.getElementById('hearts');
+    const bgMusic = document.getElementById('bg-music');
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timer = null;
+    let index = 0;
+    let current = null;
+    let musicStarted = false;
+    bgMusic.volume = 0.15;
+
+    function startMusic() {
+      if (musicStarted) return;
+      bgMusic.play().then(() => { musicStarted = true; }).catch(() => {});
+    }
+
+    document.addEventListener('pointerdown', startMusic, { once: true });
+
+    function buttonFor(letter, featuredCard) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = featuredCard ? 'featured' : 'env';
+      btn.innerHTML =
+        '<span class="flip">' +
+          '<span class="face front">' +
+            '<span class="when">' + letter.date + '</span>' +
+            '<span class="name">' + letter.title + '</span>' +
+          '</span>' +
+          '<span class="face back">open v\'s heart ?</span>' +
+        '</span>';
+      btn.addEventListener('click', () => openLetter(letter));
+      return btn;
+    }
+
+    letters.forEach((letter) => {
+      if (letter.newest) featured.appendChild(buttonFor(letter, true));
+      else shelf.appendChild(buttonFor(letter, false));
+    });
+
+    const collage = document.getElementById('collage');
+    const track = document.createElement('div');
+    track.className = 'collage-track';
+    const set = document.createElement('div');
+    set.className = 'collage-set';
+    const filled = photos.slice();
+    while (filled.length % 6 !== 0) filled.push(photos[filled.length % photos.length]);
+    filled.forEach((src) => {
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = '';
+      set.appendChild(img);
+    });
+    track.appendChild(set);
+    track.appendChild(set.cloneNode(true));
+    collage.appendChild(track);
+
+    function openLetter(letter) {
+      startMusic();
+      current = letter;
+      shelfView.classList.add('hidden');
+      reader.classList.add('show');
+      whenEl.textContent = letter.date;
+      titleEl.textContent = letter.title;
+      window.scrollTo(0, 0);
+      play(letter.body);
+    }
+
+    function play(text) {
+      clearInterval(timer);
+      index = 0;
+      ink.textContent = '';
+      caret.classList.remove('done');
+      againBtn.classList.remove('show');
+      skipBtn.classList.remove('hidden');
+
+      if (reduceMotion) {
+        finish(text);
+        return;
+      }
+
+      timer = setInterval(() => {
+        ink.textContent += text[index];
+        index += 1;
+        if (index % 40 === 0) {
+          const rect = caret.getBoundingClientRect();
+          if (rect.bottom > window.innerHeight - 72) window.scrollBy(0, 28);
+        }
+        if (index >= text.length) finish(text);
+      }, 16);
+    }
+
+    function finish(text) {
+      clearInterval(timer);
+      timer = null;
+      ink.textContent = text;
+      caret.classList.add('done');
+      skipBtn.classList.add('hidden');
+      againBtn.classList.add('show');
+      spawnHearts();
+    }
+
+    function spawnHearts() {
+      const emojis = ['💕', '💖', '💗', '💘', '✨', '🩵'];
+      for (let i = 0; i < 18; i++) {
+        setTimeout(() => {
+          const heart = document.createElement('span');
+          heart.className = 'floating-heart';
+          heart.textContent = emojis[i % emojis.length];
+          heart.style.left = Math.random() * 100 + 'vw';
+          heart.style.bottom = '-20px';
+          heart.style.animationDuration = (2.4 + Math.random() * 1.8) + 's';
+          hearts.appendChild(heart);
+          setTimeout(() => heart.remove(), 4500);
+        }, i * 140);
+      }
+    }
+
+    document.getElementById('back').addEventListener('click', () => {
+      clearInterval(timer);
+      reader.classList.remove('show');
+      shelfView.classList.remove('hidden');
+      window.scrollTo(0, 0);
+    });
+
+    skipBtn.addEventListener('click', () => {
+      if (current) finish(current.body);
+    });
+
+    againBtn.addEventListener('click', () => {
+      if (!current) return;
+      window.scrollTo(0, 0);
+      play(current.body);
+    });
+  </script>
+</body>
+</html>
